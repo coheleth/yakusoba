@@ -1,0 +1,13 @@
+.button {
+  background-color: transparent;
+  color: var(--col-foreground);
+  border: 1px solid var(--col-foreground);
+  border-radius: 1rem;
+  padding: 1rem;
+
+  &.primary {
+    background-color: var(--col-main);
+    border-color: var(--col-main);
+    color: var(--col-background);
+  }
+}

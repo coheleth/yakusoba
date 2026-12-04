@@ -1,0 +1,18 @@
+:root {
+  color-scheme: light dark;
+
+  --col-main: light-dark(#5c1515, #a71818);
+  --col-background: light-dark(#fafafa, #111111);
+  --col-foreground: light-dark(#111111, #fafafa);
+  --col-container: light-dark(#dddddd, #262626);
+}
+@media screen and (prefers-color-scheme: light) {
+  :root:has([name="toggle-dark-mode"]:checked) {
+    color-scheme: dark;
+  }
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root:has([name="toggle-dark-mode"]:checked) {
+    color-scheme: light;
+  }
+}

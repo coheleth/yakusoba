@@ -1,15 +1,19 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { MemoryRouter } from "react-router";
+import { Provider } from "react-redux";
+import { store } from "@/features/store";
 import { Navigator } from "@/features/game-logic/navigation.ts";
-import "./index.scss";
-import App from "./App.tsx";
+import "@/styles/index.scss";
+import App from "@/App.tsx";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <MemoryRouter>
-      <Navigator />
-      <App />
-    </MemoryRouter>
+    <Provider store={store}>
+      <MemoryRouter>
+        <Navigator />
+        <App />
+      </MemoryRouter>
+    </Provider>
   </StrictMode>,
 );
