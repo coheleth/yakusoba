@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 import type { PayloadAction } from "@reduxjs/toolkit";
-import type { RootState } from "@/app/store";
+import type { RootState } from "@/features/store";
 
 export interface RulesState {
   rounds: number;
@@ -24,6 +24,8 @@ export const rulesSlice = createSlice({
     resetRules: () => initialState,
   },
 });
+
+export const { setRules, resetRules } = rulesSlice.actions;
 
 export const selectRules = (state: RootState) => state.rules;
 export default rulesSlice.reducer;

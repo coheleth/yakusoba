@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 import type { PayloadAction } from "@reduxjs/toolkit";
-import type { RootState } from "@/app/store";
+import type { RootState } from "@/features/store";
 
 export interface MatchState {
   started: boolean;
@@ -25,8 +25,11 @@ export const matchSlice = createSlice({
       state.round = 0;
       state.pileTurn = false;
     },
-    increaseRound: (state) => {
+    incrementRound: (state) => {
       state.round++;
+    },
+    settPlayerTurn: (state, action: PayloadAction<number>) => {
+      state.playerTurn = action.payload;
     },
     setPileTurn: (state, action: PayloadAction<boolean>) => {
       state.pileTurn = action.payload;
@@ -34,5 +37,7 @@ export const matchSlice = createSlice({
   },
 });
 
+export const { start, incrementRound, settPlayerTurn, setPileTurn } =
+  matchSlice.actions;
 export const selectMatch = (state: RootState) => state.match;
 export default matchSlice.reducer;

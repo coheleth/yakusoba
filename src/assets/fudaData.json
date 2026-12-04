@@ -1,0 +1,267 @@
+{
+  "fuda": [
+    {
+      "month": 0,
+      "id": 0,
+      "filename": "10",
+      "type": ["bright"]
+    },
+    {
+      "month": 0,
+      "id": 1,
+      "filename": "11",
+      "type": ["ribbon", "red_ribbon", "poetry_ribbon"]
+    },
+    {
+      "month": 0,
+      "id": 2,
+      "filename": "12"
+    },
+    {
+      "month": 0,
+      "id": 3,
+      "filename": "13"
+    },
+    {
+      "month": 1,
+      "id": 0,
+      "filename": "20",
+      "type": ["animal"]
+    },
+    {
+      "month": 1,
+      "id": 1,
+      "filename": "21",
+      "type": ["ribbon", "red_ribbon", "poetry_ribbon"]
+    },
+    {
+      "month": 1,
+      "id": 2,
+      "filename": "22"
+    },
+    {
+      "month": 1,
+      "id": 3,
+      "filename": "23"
+    },
+    {
+      "month": 2,
+      "id": 0,
+      "filename": "30",
+      "type": ["bright", "sakura"]
+    },
+    {
+      "month": 2,
+      "id": 1,
+      "filename": "31",
+      "type": ["ribbon", "red_ribbon", "poetry_ribbon"]
+    },
+    {
+      "month": 2,
+      "id": 2,
+      "filename": "32"
+    },
+    {
+      "month": 2,
+      "id": 3,
+      "filename": "33"
+    },
+    {
+      "month": 3,
+      "id": 0,
+      "filename": "40",
+      "type": ["animal"]
+    },
+    {
+      "month": 3,
+      "id": 1,
+      "filename": "41",
+      "type": ["ribbon", "red_ribbon"]
+    },
+    {
+      "month": 3,
+      "id": 2,
+      "filename": "42"
+    },
+    {
+      "month": 3,
+      "id": 3,
+      "filename": "43"
+    },
+    {
+      "month": 4,
+      "id": 0,
+      "filename": "50"
+    },
+    {
+      "month": 4,
+      "id": 1,
+      "filename": "51",
+      "type": ["ribbon", "red_ribbon"]
+    },
+    {
+      "month": 4,
+      "id": 2,
+      "filename": "52"
+    },
+    {
+      "month": 4,
+      "id": 3,
+      "filename": "53"
+    },
+    {
+      "month": 5,
+      "id": 0,
+      "filename": "60",
+      "type": ["animal", "inu_shika_chou"]
+    },
+    {
+      "month": 5,
+      "id": 1,
+      "filename": "61",
+      "type": ["ribbon", "blue_ribbon"]
+    },
+    {
+      "month": 5,
+      "id": 2,
+      "filename": "62"
+    },
+    {
+      "month": 5,
+      "id": 3,
+      "filename": "63"
+    },
+    {
+      "month": 6,
+      "id": 0,
+      "filename": "70",
+      "type": ["animal", "inu_shika_chou"]
+    },
+    {
+      "month": 6,
+      "id": 1,
+      "filename": "71",
+      "type": ["ribbon", "red_ribbon"]
+    },
+    {
+      "month": 6,
+      "id": 2,
+      "filename": "72"
+    },
+    {
+      "month": 6,
+      "id": 3,
+      "filename": "73"
+    },
+    {
+      "month": 7,
+      "id": 0,
+      "filename": "80",
+      "type": ["bright", "moon"]
+    },
+    {
+      "month": 7,
+      "id": 1,
+      "filename": "81",
+      "type": ["animal"]
+    },
+    {
+      "month": 7,
+      "id": 2,
+      "filename": "82"
+    },
+    {
+      "month": 7,
+      "id": 3,
+      "filename": "83"
+    },
+    {
+      "month": 8,
+      "id": 0,
+      "filename": "90",
+      "type": ["sake", "animal"]
+    },
+    {
+      "month": 8,
+      "id": 1,
+      "filename": "91",
+      "type": ["ribbon", "blue_ribbon"]
+    },
+    {
+      "month": 8,
+      "id": 2,
+      "filename": "92"
+    },
+    {
+      "month": 8,
+      "id": 3,
+      "filename": "93"
+    },
+    {
+      "month": 9,
+      "id": 0,
+      "filename": "100",
+      "type": ["animal", "inu_shika_chou"]
+    },
+    {
+      "month": 9,
+      "id": 1,
+      "filename": "101",
+      "type": ["ribbon", "blue_ribbon"]
+    },
+    {
+      "month": 9,
+      "id": 2,
+      "filename": "102"
+    },
+    {
+      "month": 9,
+      "id": 3,
+      "filename": "103"
+    },
+    {
+      "month": 10,
+      "id": 0,
+      "filename": "110",
+      "type": ["rain_man"]
+    },
+    {
+      "month": 10,
+      "id": 1,
+      "filename": "111",
+      "type": ["animal"]
+    },
+    {
+      "month": 10,
+      "id": 2,
+      "filename": "112",
+      "type": ["ribbon", "red_ribbon"]
+    },
+    {
+      "month": 10,
+      "id": 3,
+      "filename": "113"
+    },
+    {
+      "month": 11,
+      "id": 0,
+      "filename": "120",
+      "type": ["bright"]
+    },
+    {
+      "month": 11,
+      "id": 1,
+      "filename": "121"
+    },
+    {
+      "month": 11,
+      "id": 2,
+      "filename": "122"
+    },
+    {
+      "month": 11,
+      "id": 3,
+      "filename": "123"
+    }
+  ]
+}

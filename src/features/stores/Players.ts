@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 import type { PayloadAction } from "@reduxjs/toolkit";
-import type { RootState } from "@/app/store";
+import type { RootState } from "@/features/store";
 import type { Fuda, Yaku } from "../types";
 
 export interface PlayerState {
@@ -37,5 +37,6 @@ export const playersSlice = createSlice({
   },
 });
 
+export const { setKoiKoi, resetRound, resetMatch } = playersSlice.actions;
 export const selectPlayers = (state: RootState) => state.players;
 export default playersSlice.reducer;
