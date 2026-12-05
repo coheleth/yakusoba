@@ -1,9 +1,21 @@
-import DarkModeToggle from "@/components/DarkModeToggle/DarkModeToggle";
+import Button from "@/components/Button/Button";
+import { startMatch } from "@/features/game-logic/mainLogic";
+import { useAppSelector } from "@/features/hooks";
+
+import styles from "./Home.module.scss";
 
 function Home() {
+  const rules = useAppSelector((state) => state.rules);
+
+  const handleStart = () => {
+    startMatch(rules);
+  };
+
   return (
     <>
-      <DarkModeToggle />
+      <Button primary onClick={handleStart}>
+        Start
+      </Button>
     </>
   );
 }

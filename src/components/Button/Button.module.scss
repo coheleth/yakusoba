@@ -1,4 +1,5 @@
 .button {
+  cursor: pointer;
   background-color: transparent;
   color: var(--col-foreground);
   border: 1px solid var(--col-foreground);
@@ -8,6 +9,6 @@
   &.primary {
     background-color: var(--col-main);
     border-color: var(--col-main);
-    color: var(--col-background);
+    color: light-dark(var(--col-background), var(--col-foreground));
   }
 }

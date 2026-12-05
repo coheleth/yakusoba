@@ -8,5 +8,5 @@ export function startMatch(rules: rulesStore.RulesState) {
   store.dispatch(rulesStore.setRules(rules));
   store.dispatch(playersStore.resetMatch());
   store.dispatch(matchStore.start());
-  navigation.goTo("/dashboard");
+  navigation.goTo("/game");
 }

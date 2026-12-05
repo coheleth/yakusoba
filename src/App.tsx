@@ -1,8 +1,12 @@
 import { useEffect } from "react";
 import { Route, Routes } from "react-router";
+
 import { useAppSelector } from "@/features/hooks";
+
+import Layout from "@/routes/Layout/Layout";
 import Home from "@/routes/Home/Home";
-import GameStart from "@/routes/GameStart/GameStart";
+import Game from "@/routes/Game/Game";
+import RoundStart from "@/routes/RoundStart/RoundStart";
 
 function App() {
   const matchStarted = useAppSelector((state) => state.match.started);
@@ -21,8 +25,12 @@ function App() {
 
   return (
     <Routes>
-      <Route index element={<Home />} />
-      <Route path="/start" element={<GameStart />} />
+      <Route element={<Layout />}>
+        <Route index element={<Home />} />
+        <Route path="game" element={<Game />}>
+          <Route index element={<RoundStart />} />
+        </Route>
+      </Route>
     </Routes>
   );
 }
