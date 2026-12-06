@@ -1,0 +1,6 @@
+.yakuDisplay {
+  @include card;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--col-container-low);
+}

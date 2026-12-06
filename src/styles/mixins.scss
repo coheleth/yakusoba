@@ -1,5 +1,12 @@
+// Media queries
 @mixin screen-m {
   @media screen and (min-width: 768px) {
     @content;
   }
+}
+
+// Common component styles
+@mixin card {
+  padding: 1rem;
+  border-radius: 1rem;
 }

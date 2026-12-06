@@ -5,10 +5,15 @@
   border: 1px solid var(--col-foreground);
   border-radius: 1rem;
   padding: 1rem;
+  display: block;
 
   &.primary {
     background-color: var(--col-main);
     border-color: var(--col-main);
     color: light-dark(var(--col-background), var(--col-foreground));
+  }
+
+  &.fillWidth {
+    width: 100%;
   }
 }

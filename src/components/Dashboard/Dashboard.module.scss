@@ -4,13 +4,24 @@
   gap: 1rem;
 }
 
-.topBar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
 .closeButton {
+  width: 100%;
+
   @include screen-m {
     display: none;
   }
+}
+
+.heading {
+  @include card;
+  background-color: var(--col-container);
+
+  h1 {
+    margin: 0;
+  }
+}
+
+.playerViewContainer {
+  display: flex;
+  gap: 1rem;
 }
