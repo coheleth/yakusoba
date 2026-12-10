@@ -24,13 +24,14 @@ function Game() {
         <Dashboard onClose={handleCloseDashboard} />
       </div>
       <div className={styles.panel}>
-        <div className={styles.topBar}>
-          <span>&larr;</span>
-          <div className={styles.openDashboardButton}>
-            <Button onClick={handleOpenDashboard}>Open Dashboard</Button>
-          </div>
+        <div className={styles.openDashboardButton}>
+          <Button onClick={handleOpenDashboard} fillWidth>
+            Open Dashboard
+          </Button>
         </div>
-        <Outlet />
+        <div className={styles.panelContents}>
+          <Outlet />
+        </div>
       </div>
     </main>
   );

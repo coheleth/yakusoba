@@ -1,0 +1,10 @@
+.monthCard {
+  --fuda-container-index: sibling-index();
+
+  @include card;
+  background-color: var(--col-container);
+  width: fit-content;
+  margin: auto;
+  display: flex;
+  gap: 0.5rem;
+}

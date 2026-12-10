@@ -1,0 +1,58 @@
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    // transform: translateY(1rem);
+    transform: rotateY(90deg);
+  }
+  to {
+    opacity: var(--fuda-alpha);
+  }
+}
+
+.fudaDisplay {
+  background-color: transparent;
+  border: none;
+  display: inline-block;
+  width: var(--fuda-size);
+  height: calc(var(--fuda-size) * 1.6);
+  box-sizing: border-box;
+  padding: 0;
+  border: calc(var(--fuda-size) * 0.08) solid var(--col-main);
+  position: relative;
+  opacity: var(--fuda-alpha);
+
+  img {
+    width: 100%;
+    height: 100%;
+    user-select: none;
+    margin: 0;
+    object-fit: cover;
+    background-color: #ffffff;
+    pointer-events: none;
+  }
+
+  &.checked::after {
+    content: "\2713";
+    font-size: 2rem;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: color-mix(in srgb, var(--col-main) 75%, transparent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &.animated {
+      --fuda-index: sibling-index();
+      animation: fade-in 200ms backwards ease-in-out;
+      animation-delay: calc(
+        (var(--fuda-index) - 1) * 30ms + (var(--fuda-container-index) - 1) *
+          30ms
+      );
+    }
+  }
+}

@@ -28,7 +28,7 @@ export const matchSlice = createSlice({
     incrementRound: (state) => {
       state.round++;
     },
-    settPlayerTurn: (state, action: PayloadAction<number>) => {
+    setPlayerTurn: (state, action: PayloadAction<number>) => {
       state.playerTurn = action.payload;
     },
     setPileTurn: (state, action: PayloadAction<boolean>) => {
@@ -37,7 +37,7 @@ export const matchSlice = createSlice({
   },
 });
 
-export const { start, incrementRound, settPlayerTurn, setPileTurn } =
+export const { start, incrementRound, setPlayerTurn, setPileTurn } =
   matchSlice.actions;
 export const selectMatch = (state: RootState) => state.match;
 export default matchSlice.reducer;

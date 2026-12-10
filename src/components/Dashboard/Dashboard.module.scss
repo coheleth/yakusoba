@@ -1,13 +1,16 @@
 .dashboard {
+  // display: grid;
+  // grid-template-rows: auto 1fr;
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  height: 100%;
 }
 
 .closeButton {
   width: 100%;
 
-  @include screen-m {
+  @include screen-s {
     display: none;
   }
 }
@@ -24,4 +27,5 @@
 .playerViewContainer {
   display: flex;
   gap: 1rem;
+  min-height: 0;
 }

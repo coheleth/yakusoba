@@ -1,5 +1,7 @@
 import type { Fuda } from "@/features/types";
-import { getOtherPlayer } from "@/features/game-logic/mainLogic";
+import { getOtherPlayer } from "@/features/game-logic/utils";
+import SmallFudaFront from "@/assets/small_fuda_front.png";
+import SmallFudaBack from "@/assets/small_fuda_back.png";
 
 import styles from "./YakuDisplay.module.scss";
 
@@ -11,6 +13,7 @@ interface YakuDisplayProps {
   capturedFuda: Fuda[][];
   target: number;
   exact?: boolean;
+  min?: number;
 }
 
 function YakuDisplay({
@@ -21,6 +24,7 @@ function YakuDisplay({
   capturedFuda,
   target,
   exact = false,
+  min = 1,
 }: YakuDisplayProps) {
   const playerFuda = capturedFuda[player];
   const opponentFuda = capturedFuda[getOtherPlayer(player)];
@@ -44,14 +48,28 @@ function YakuDisplay({
     possible = false;
   }
 
-  if (possible && playerYakuFuda > 0) {
+  if (possible && playerYakuFuda >= min) {
     return (
       <div className={styles.yakuDisplay}>
         <span>{name}</span>
         <span>Points: {points}</span>
-        <span>
-          {playerYakuFuda}/{fudaCount}
-        </span>
+        <div className={styles.line}>
+          <div className={styles.cardMeter}>
+            {Array.from({ length: playerYakuFuda }, (_v, k) => (
+              <img src={SmallFudaFront} key={k} className={styles.cardIcon} />
+            ))}
+            {Array.from({ length: target - playerYakuFuda }, (_v, k) => (
+              <img
+                src={SmallFudaBack}
+                key={playerYakuFuda + k}
+                className={styles.cardIcon}
+              />
+            ))}
+          </div>
+          <span>
+            {playerYakuFuda}/{target}
+          </span>
+        </div>
       </div>
     );
   }

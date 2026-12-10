@@ -11,6 +11,11 @@ export interface PlayerState {
   yaku: Yaku[];
 }
 
+interface CaptureFudaProps {
+  player: number;
+  fuda: Fuda[];
+}
+
 const initialState: PlayerState[] = Array<PlayerState>(2).fill({
   fuda: [],
   koiKoi: false,
@@ -34,9 +39,13 @@ export const playersSlice = createSlice({
       });
     },
     resetMatch: () => initialState,
+    captureFuda: (state, action: PayloadAction<CaptureFudaProps>) => {
+      state[action.payload.player].fuda.push(...action.payload.fuda);
+    },
   },
 });
 
-export const { setKoiKoi, resetRound, resetMatch } = playersSlice.actions;
+export const { setKoiKoi, resetRound, resetMatch, captureFuda } =
+  playersSlice.actions;
 export const selectPlayers = (state: RootState) => state.players;
 export default playersSlice.reducer;
