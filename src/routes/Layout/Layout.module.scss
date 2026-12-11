@@ -3,10 +3,10 @@
   margin: auto;
   background-color: var(--col-background);
   height: 100dvh;
+  overflow: auto;
   display: flex;
   align-items: stretch;
   flex-direction: column;
   box-sizing: border-box;
   padding: 1rem;
-  gap: 1rem;
 }

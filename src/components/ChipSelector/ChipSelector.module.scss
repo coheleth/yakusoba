@@ -1,0 +1,51 @@
+.chipSelector {
+  border: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  font-size: 1rem;
+  box-sizing: border-box;
+
+  legend {
+    margin-bottom: 0.5rem;
+  }
+}
+.chipRow {
+  display: flex;
+  gap: 1rem;
+  box-sizing: border-box;
+}
+.chip {
+  border: 1px solid var(--col-foreground);
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  border-radius: 0.5rem;
+  transition-duration: 0.2s;
+  cursor: pointer;
+  box-sizing: border-box;
+
+  input {
+    appearance: none;
+    margin: 0;
+
+    &::before {
+      content: "";
+      display: block;
+      width: 0rem;
+      height: 1rem;
+      overflow: hidden;
+      transition-duration: 0.2s;
+    }
+
+    &:checked::before {
+      content: "\2713";
+      color: var(--col-foreground);
+      font-size: 1rem;
+      width: 1rem;
+    }
+  }
+
+  &:has(input:checked) {
+    background-color: var(--col-tonal);
+  }
+}

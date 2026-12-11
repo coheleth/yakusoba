@@ -12,9 +12,9 @@ import styles from "./FudaSelector.module.scss";
 function FudaSelector() {
   const [pickedFuda, setPickedFuda] = useState<Fuda[]>([]);
 
-  const capturedFuda = useAppSelector((state) =>
-    state.players.map((player) => player.fuda),
-  ).flat();
+  const capturedFuda = useAppSelector((state) => state.players)
+    .map((player) => player.fuda)
+    .flat();
 
   const { month: monthParams } = useParams();
 

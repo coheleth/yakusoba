@@ -138,15 +138,6 @@ function PlayerView({ player }: PlayerViewProps) {
           capturedFuda={capturedFuda}
           target={3}
         />
-        {/* <YakuDisplay
-          name="Ribbons"
-          points={1}
-          yakuFuda={yaku.ribbons}
-          player={player}
-          capturedFuda={capturedFuda}
-          target={5}
-          min={4}
-        /> */}
         {capturedFuda[player].includes(yaku.sake) && (
           <>
             <YakuDisplay
@@ -176,24 +167,6 @@ function PlayerView({ player }: PlayerViewProps) {
           capturedFuda={capturedFuda}
           target={3}
         />
-        {/* <YakuDisplay
-          name="Animals"
-          points={1}
-          yakuFuda={yaku.animals}
-          player={player}
-          capturedFuda={capturedFuda}
-          target={5}
-          min={4}
-        /> */}
-        {/* <YakuDisplay
-          name="Chaff"
-          points={1}
-          yakuFuda={yaku.chaff}
-          player={player}
-          capturedFuda={capturedFuda}
-          target={10}
-          min={8}
-        /> */}
       </div>
     </div>
   );
