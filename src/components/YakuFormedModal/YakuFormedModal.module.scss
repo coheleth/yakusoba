@@ -1,0 +1,25 @@
+.yakuFormedModal {
+  align-items: center;
+  width: 100%;
+  max-width: 320px;
+  text-align: center;
+}
+.scoreTable {
+  text-align: left;
+  margin: auto;
+  width: 100%;
+
+  .center {
+    text-align: center;
+  }
+
+  .totalRow td {
+    padding-top: 1rem;
+    font-weight: bold;
+  }
+}
+
+.actions {
+  display: flex;
+  gap: 1rem;
+}

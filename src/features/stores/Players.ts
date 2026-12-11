@@ -16,6 +16,16 @@ interface CaptureFudaProps {
   fuda: Fuda[];
 }
 
+interface ScoreProps {
+  player: number;
+  score: number;
+}
+
+interface YakuProps {
+  player: number;
+  yaku: Yaku[];
+}
+
 const initialState: PlayerState[] = Array<PlayerState>(2).fill({
   fuda: [],
   koiKoi: false,
@@ -35,6 +45,7 @@ export const playersSlice = createSlice({
       state.forEach((player) => {
         player.koiKoi = false;
         player.yaku = [];
+        player.fuda = [];
         player.potentialScore = 0;
       });
     },
@@ -42,10 +53,26 @@ export const playersSlice = createSlice({
     captureFuda: (state, action: PayloadAction<CaptureFudaProps>) => {
       state[action.payload.player].fuda.push(...action.payload.fuda);
     },
+    setPotentialScore: (state, action: PayloadAction<ScoreProps>) => {
+      state[action.payload.player].potentialScore = action.payload.score;
+    },
+    commitScore: (state, action: PayloadAction<number>) => {
+      state[action.payload].score.push(state[action.payload].potentialScore);
+    },
+    setYaku: (state, action: PayloadAction<YakuProps>) => {
+      state[action.payload.player].yaku = action.payload.yaku;
+    },
   },
 });
 
-export const { setKoiKoi, resetRound, resetMatch, captureFuda } =
-  playersSlice.actions;
+export const {
+  setKoiKoi,
+  resetRound,
+  resetMatch,
+  captureFuda,
+  setPotentialScore,
+  commitScore,
+  setYaku,
+} = playersSlice.actions;
 export const selectPlayers = (state: RootState) => state.players;
 export default playersSlice.reducer;

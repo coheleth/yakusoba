@@ -1,10 +1,19 @@
+import type { Fuda, Yaku } from "@/features/types";
 import { store } from "@/features/store";
 import * as rulesStore from "@/features/stores/Rules";
 import * as matchStore from "@/features/stores/Match";
 import * as playersStore from "@/features/stores/Players";
-import type { Fuda } from "@/features/types";
 import { navigation } from "@/features/game-logic/navigation";
 import { getOtherPlayer } from "@/features/game-logic/utils";
+import checkForYaku from "@/features/game-logic/checkForYaku";
+
+export interface NewYakuDetail {
+  yaku: Yaku[];
+  player: number;
+  score: number;
+  sevenOrMore: boolean;
+  otherPlayerKoiKoi: boolean;
+}
 
 export function startMatch(rules: rulesStore.RulesState) {
   store.dispatch(rulesStore.setRules(rules));
@@ -20,35 +29,41 @@ export function captureFuda(fuda: Fuda[]) {
 }
 
 export function proceed() {
-  const playerTurn = store.getState().match.playerTurn;
+  const player = store.getState().match.playerTurn;
   const pileTurn = store.getState().match.pileTurn;
 
   if (pileTurn) {
-    store.dispatch(matchStore.setPlayerTurn(getOtherPlayer(playerTurn)));
+    const { newYaku, yaku, score, sevenOrMore, otherPlayerKoiKoi } =
+      checkForYaku();
+
+    if (newYaku) {
+      const event = new CustomEvent<NewYakuDetail>("app:newYaku", {
+        detail: { yaku, player, score, sevenOrMore, otherPlayerKoiKoi },
+      });
+      document.dispatchEvent(event);
+
+      store.dispatch(playersStore.setYaku({ player: player, yaku }));
+      return;
+    }
+
+    store.dispatch(matchStore.setPlayerTurn(getOtherPlayer(player)));
   }
 
   store.dispatch(matchStore.setPileTurn(!pileTurn));
   navigation.goTo("/game");
 }
 
-export function checkForYaku() {
-  const player = store.getState().match.playerTurn;
-  const playerFuda = store.getState().players[player].fuda;
+export function callKoiKoi(player: number) {
+  store.dispatch(playersStore.setKoiKoi(player));
+  store.dispatch(matchStore.setPlayerTurn(getOtherPlayer(player)));
+  store.dispatch(matchStore.setPileTurn(false));
+  navigation.goTo("/game");
+}
 
-  const brights = playerFuda.filter((fuda) =>
-    fuda.type?.includes("bright"),
-  ).length;
-  const rainMan = playerFuda.some((fuda) => fuda.type?.includes("rain_man"));
-
-  if (brights == 5) {
-    // Five Brights
-  } else if (brights == 4) {
-    // Four Brights
-  } else if (brights == 3) {
-    if (rainMan) {
-      // Rainy Brights
-    } else {
-      // Three Brights
-    }
-  }
+export function winRound(player: number) {
+  store.dispatch(playersStore.commitScore(player));
+  store.dispatch(playersStore.resetRound());
+  store.dispatch(matchStore.setPileTurn(false));
+  store.dispatch(matchStore.incrementRound());
+  navigation.goTo("/round-start");
 }

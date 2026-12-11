@@ -10,6 +10,7 @@
   color-scheme: light dark;
 
   --col-main: #a71818;
+  --col-light: #fafafa;
   // --col-main: light-dark(#d61f1f, #a71818);
   --col-background: light-dark(#fafafa, #111111);
   --col-foreground: light-dark(#111111, #fafafa);
@@ -54,7 +55,11 @@ body {
     z-index: -1;
   }
 }
-
+h1,
+h2,
+h3 {
+  margin: 0;
+}
 a {
   color: var(--col-main);
 }

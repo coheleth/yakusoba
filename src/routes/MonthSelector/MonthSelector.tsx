@@ -1,10 +1,9 @@
 import type { Fuda } from "@/features/types";
-import { proceed } from "@/features/game-logic/mainLogic";
 import fudaData from "@/assets/fudaData.json";
 import MonthCard from "@/components/MonthCard/MonthCard";
-import Button from "@/components/Button/Button";
 
 import styles from "./MonthSelector.module.scss";
+import ConfirmSkipModal from "@/components/ConfirmSkipModal/ConfirmSkipModal";
 
 function MonthSelector() {
   const months = [];
@@ -19,7 +18,7 @@ function MonthSelector() {
           <MonthCard month={month} fuda={fuda} key={month} />
         ))}
       </div>
-      <Button onClick={proceed}>Skip</Button>
+      <ConfirmSkipModal />
     </div>
   );
 }

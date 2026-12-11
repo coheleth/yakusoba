@@ -58,14 +58,19 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-direction: column;
+  gap: 1rem;
+  box-sizing: border-box;
 
-  @include screen-s {
-    background-color: transparent;
+  div {
+    @include card;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--col-container-low);
+    width: 100%;
+    box-sizing: border-box;
   }
-}
 
-.openDashboardButton {
-  padding-bottom: 1rem;
   @include screen-s {
     display: none;
   }

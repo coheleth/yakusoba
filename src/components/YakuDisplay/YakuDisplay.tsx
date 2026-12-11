@@ -9,6 +9,7 @@ interface YakuDisplayProps {
   name: string;
   points: number;
   yakuFuda: Fuda[];
+  bonusFuda?: Fuda[];
   player: number;
   capturedFuda: Fuda[][];
   target: number;
@@ -22,6 +23,7 @@ function YakuDisplay({
   yakuFuda,
   player,
   capturedFuda,
+  bonusFuda,
   target,
   exact = false,
   min = 1,
@@ -35,7 +37,14 @@ function YakuDisplay({
     playerFuda.includes(fuda),
   ).length;
 
+  let bonus = 0;
   let possible = true;
+
+  if (bonusFuda) {
+    bonus = bonusFuda.filter(
+      (fuda) => playerFuda.includes(fuda) && !yakuFuda.includes(fuda),
+    ).length;
+  }
 
   if (exact && opponentFuda.some((fuda) => yakuFuda.includes(fuda))) {
     possible = false;
@@ -52,7 +61,9 @@ function YakuDisplay({
     return (
       <div className={styles.yakuDisplay}>
         <span>{name}</span>
-        <span>Points: {points}</span>
+        <span>
+          Points: {points} {bonus > 0 && `+${bonus}`}
+        </span>
         <div className={styles.line}>
           <div className={styles.cardMeter}>
             {Array.from({ length: playerYakuFuda }, (_v, k) => (

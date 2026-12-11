@@ -11,9 +11,9 @@ interface MonthCardProps {
 }
 
 function MonthCard({ month, fuda }: MonthCardProps) {
-  const capturedFuda = useAppSelector((state) =>
-    state.players.map((player) => player.fuda),
-  ).flat();
+  const capturedFuda = useAppSelector((state) => state.players)
+    .map((player) => player.fuda)
+    .flat();
 
   return (
     <Link className={styles.monthCard} to={`/game/${month}`}>

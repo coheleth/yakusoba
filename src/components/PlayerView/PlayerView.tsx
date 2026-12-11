@@ -9,8 +9,24 @@ interface PlayerViewProps {
 
 function PlayerView({ player }: PlayerViewProps) {
   const score = useAppSelector((state) => state.players[player].score);
-  const capturedFuda = useAppSelector((state) =>
-    state.players.map((player) => player.fuda),
+  const koiKoi = useAppSelector((state) => state.players[player].koiKoi);
+  const playerFuda = useAppSelector((state) => state.players[player].fuda);
+  const sakeChaff = useAppSelector((state) => state.rules.sakeChaff);
+
+  const hasSake =
+    playerFuda.some((fuda) => fuda.type?.includes("sake")) && sakeChaff;
+  const ribbonCount = playerFuda.filter((fuda) =>
+    fuda.type?.includes("ribbon"),
+  ).length;
+  const animalCount = playerFuda.filter((fuda) =>
+    fuda.type?.includes("animal"),
+  ).length;
+  const chaffCount =
+    playerFuda.filter((fuda) => fuda.type === undefined).length +
+    (hasSake ? 1 : 0);
+
+  const capturedFuda = useAppSelector((state) => state.players).map(
+    (player) => player.fuda,
   );
 
   const capturedBrights = capturedFuda[player].filter((fuda) =>
@@ -25,10 +41,30 @@ function PlayerView({ player }: PlayerViewProps) {
   return (
     <div className={styles.playerView}>
       <div className={styles.playerCard}>
-        <h2>Player {player + 1}</h2>
-        <div>
-          <span>Score:</span>
-          <span>{totalScore}</span>
+        <div className={styles.playerCardHead}>
+          {koiKoi && <span className={styles.koiKoiIndicator}>KoiKoi</span>}
+          <h2>Player {player + 1}</h2>
+        </div>
+        <div className={styles.playerCardBody}>
+          <div className={styles.inline}>
+            <span>Score:</span>
+            <span className={styles.score}>{totalScore}</span>
+          </div>
+
+          <div className={styles.inline}>
+            <div className={styles.bigAngryNumberWrapper}>
+              <span className={styles.bigAngryNumberLabel}>Ribbons</span>
+              <span>{ribbonCount}/5</span>
+            </div>
+            <div className={styles.bigAngryNumberWrapper}>
+              <span className={styles.bigAngryNumberLabel}>Animals</span>
+              <span>{animalCount}/5</span>
+            </div>
+            <div className={styles.bigAngryNumberWrapper}>
+              <span className={styles.bigAngryNumberLabel}>Chaff</span>
+              <span>{chaffCount}/10</span>
+            </div>
+          </div>
         </div>
       </div>
       <div className={styles.yakuList}>
@@ -75,9 +111,20 @@ function PlayerView({ player }: PlayerViewProps) {
         )}
 
         <YakuDisplay
+          name="Poetry + Blue Ribbons"
+          points={10}
+          yakuFuda={[...yaku.poetryRibbons, ...yaku.blueRibbons]}
+          bonusFuda={yaku.ribbons}
+          player={player}
+          capturedFuda={capturedFuda}
+          target={6}
+          exact
+        />
+        <YakuDisplay
           name="Poetry Ribbons"
           points={5}
           yakuFuda={yaku.poetryRibbons}
+          bonusFuda={yaku.ribbons}
           player={player}
           capturedFuda={capturedFuda}
           target={3}
@@ -86,11 +133,12 @@ function PlayerView({ player }: PlayerViewProps) {
           name="Blue Ribbons"
           points={5}
           yakuFuda={yaku.blueRibbons}
+          bonusFuda={yaku.ribbons}
           player={player}
           capturedFuda={capturedFuda}
           target={3}
         />
-        <YakuDisplay
+        {/* <YakuDisplay
           name="Ribbons"
           points={1}
           yakuFuda={yaku.ribbons}
@@ -98,7 +146,7 @@ function PlayerView({ player }: PlayerViewProps) {
           capturedFuda={capturedFuda}
           target={5}
           min={4}
-        />
+        /> */}
         {capturedFuda[player].includes(yaku.sake) && (
           <>
             <YakuDisplay
@@ -123,11 +171,12 @@ function PlayerView({ player }: PlayerViewProps) {
           name="Inu/Shika/Chou"
           points={5}
           yakuFuda={yaku.inuShikaChou}
+          bonusFuda={yaku.animals}
           player={player}
           capturedFuda={capturedFuda}
           target={3}
         />
-        <YakuDisplay
+        {/* <YakuDisplay
           name="Animals"
           points={1}
           yakuFuda={yaku.animals}
@@ -135,8 +184,8 @@ function PlayerView({ player }: PlayerViewProps) {
           capturedFuda={capturedFuda}
           target={5}
           min={4}
-        />
-        <YakuDisplay
+        /> */}
+        {/* <YakuDisplay
           name="Chaff"
           points={1}
           yakuFuda={yaku.chaff}
@@ -144,7 +193,7 @@ function PlayerView({ player }: PlayerViewProps) {
           capturedFuda={capturedFuda}
           target={10}
           min={8}
-        />
+        /> */}
       </div>
     </div>
   );
