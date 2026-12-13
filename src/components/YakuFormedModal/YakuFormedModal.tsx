@@ -1,16 +1,21 @@
 import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+
 import type { Yaku } from "@/features/types";
 import {
   callKoiKoi,
   winRound,
   type NewYakuDetail,
 } from "@/features/game-logic/mainLogic";
+
 import Modal from "@/components/Modal/Modal";
 import Button from "@/components/Button/Button";
 
 import styles from "./YakuFormedModal.module.scss";
 
 function YakuFormedModal() {
+  const { t } = useTranslation();
+
   const [player, setPlayer] = useState<number>(0);
   const [score, setScore] = useState<number>(0);
   const [playerYaku, setPlayerYaku] = useState<Yaku[]>([]);
@@ -49,18 +54,18 @@ function YakuFormedModal() {
 
   return (
     <Modal ref={yakuFormedModalRef} className={styles.yakuFormedModal}>
-      <h2>Player {player + 1} Has Formed a New Yaku</h2>
+      <h2>{t("yaku_formed.title", { player: player + 1 })}</h2>
       <table className={styles.scoreTable}>
         <thead>
           <tr>
-            <th>Yaku</th>
-            <th className={styles.center}>Points</th>
+            <th>{t("yaku_formed.label_yaku")}</th>
+            <th className={styles.center}>{t("yaku_formed.label_points")}</th>
           </tr>
         </thead>
         <tbody>
           {playerYaku.map((yaku) => (
             <tr key={yaku.name}>
-              <td>{yaku.name}</td>
+              <td>{t(yaku.name)}</td>
               <td className={styles.center}>
                 {yaku.score}
                 {(yaku.bonus ?? 0) > 0 && ` +${yaku.bonus}`}
@@ -70,27 +75,29 @@ function YakuFormedModal() {
 
           {sevenOrMore && (
             <tr>
-              <td>7 points or more</td>
+              <td>{t("yaku_formed.bonus_seven")}</td>
               <td className={styles.center}>x2</td>
             </tr>
           )}
 
           {otherPlayerKoiKoi && (
             <tr>
-              <td>Opponent called koi-koi</td>
+              <td>{t("yaku_formed.bonus_koi_koi")}</td>
               <td className={styles.center}>x2</td>
             </tr>
           )}
 
           <tr className={styles.totalRow}>
-            <td>Total:</td>
+            <td>{t("yaku_formed.label_total")}</td>
             <td className={styles.center}>{score}</td>
           </tr>
         </tbody>
       </table>
       <div className={styles.actions}>
-        <Button onClick={handleKoiKoi}>Koi-Koi</Button>
-        <Button onClick={handleEndRound}>End Round</Button>
+        <Button onClick={handleKoiKoi}>
+          {t("yaku_formed.button_koi_koi")}
+        </Button>
+        <Button onClick={handleEndRound}>{t("yaku_formed.button_end")}</Button>
       </div>
     </Modal>
   );

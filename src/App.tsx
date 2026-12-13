@@ -7,8 +7,9 @@ import Layout from "@/routes/Layout/Layout";
 import Home from "@/routes/Home/Home";
 import Game from "@/routes/Game/Game";
 import RoundStart from "@/routes/RoundStart/RoundStart";
-import MonthSelector from "./routes/MonthSelector/MonthSelector";
-import FudaSelector from "./routes/FudaSelector/FudaSelector";
+import MonthSelector from "@/routes/MonthSelector/MonthSelector";
+import FudaSelector from "@/routes/FudaSelector/FudaSelector";
+import GameOver from "@/routes/GameOver/GameOver";
 
 function App() {
   const matchStarted = useAppSelector((state) => state.match.started);
@@ -34,6 +35,7 @@ function App() {
           <Route index element={<MonthSelector />} />
           <Route path=":month" element={<FudaSelector />} />
         </Route>
+        <Route path="game-over" element={<GameOver />} />
       </Route>
     </Routes>
   );

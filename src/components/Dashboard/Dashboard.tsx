@@ -1,16 +1,22 @@
-import Button from "@/components/Button/Button";
-import styles from "./Dashboard.module.scss";
+import { useTranslation } from "react-i18next";
+
 import { useAppSelector } from "@/features/hooks";
-import PlayerView from "../PlayerView/PlayerView";
+
+import Button from "@/components/Button/Button";
+import PlayerView from "@/components/PlayerView/PlayerView";
+
+import styles from "./Dashboard.module.scss";
 
 interface DashboardProps {
   onClose?: Function;
 }
 
 function Dashboard({ onClose }: DashboardProps) {
-  const round = useAppSelector((state) => state.match.round);
+  const { t } = useTranslation();
+
+  const round = useAppSelector((state) => state.match.round) + 1;
   const maxRounds = useAppSelector((state) => state.rules.rounds);
-  const playerTurn = useAppSelector((state) => state.match.playerTurn);
+  const player = useAppSelector((state) => state.match.playerTurn) + 1;
   const pileTurn = useAppSelector((state) => state.match.pileTurn);
 
   const handleClose = () => {
@@ -21,13 +27,13 @@ function Dashboard({ onClose }: DashboardProps) {
     <div className={styles.dashboard}>
       <div className={styles.closeButton}>
         <Button primary fillWidth onClick={handleClose}>
-          Back to Game
+          {t("game.close_dashboard")}
         </Button>
       </div>
       <div className={styles.heading}>
-        Round {round + 1} of {maxRounds}
-        <h1>Player {playerTurn + 1}'s Turn</h1>
-        {pileTurn ? "Play a card from the pile." : "Play a card from your hand"}
+        <span>{t("game.round", { round, maxRounds })}</span>
+        <h1>{t("game.player_turn", { player })}</h1>
+        <span>{pileTurn ? t("game.from_pile") : t("game.from_hand")}</span>
       </div>
       <div className={styles.playerViewContainer}>
         <PlayerView player={0} />

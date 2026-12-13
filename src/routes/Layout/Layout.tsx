@@ -1,5 +1,6 @@
-import Header from "@/components/Header/Header";
 import { Outlet } from "react-router";
+
+import Header from "@/components/Header/Header";
 
 import styles from "./Layout.module.scss";
 

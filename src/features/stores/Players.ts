@@ -1,7 +1,8 @@
 import { createSlice } from "@reduxjs/toolkit";
 import type { PayloadAction } from "@reduxjs/toolkit";
 import type { RootState } from "@/features/store";
-import type { Fuda, Yaku } from "../types";
+import type { Fuda, Yaku } from "@/features/types";
+import { getOtherPlayer } from "@/features/game-logic/utils";
 
 export interface PlayerState {
   fuda: Fuda[];
@@ -58,6 +59,7 @@ export const playersSlice = createSlice({
     },
     commitScore: (state, action: PayloadAction<number>) => {
       state[action.payload].score.push(state[action.payload].potentialScore);
+      state[getOtherPlayer(action.payload)].score.push(0);
     },
     setYaku: (state, action: PayloadAction<YakuProps>) => {
       state[action.payload.player].yaku = action.payload.yaku;

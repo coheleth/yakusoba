@@ -1,4 +1,4 @@
-import { titleCase } from "@/features/game-logic/utils";
+import { MdCheck } from "react-icons/md";
 
 import styles from "./ChipSelector.module.scss";
 
@@ -32,7 +32,12 @@ function ChipSelector({
                 onChange(value);
               }}
             />
-            {labels != undefined ? labels[index] : titleCase(value.toString())}
+            <span className={styles.checkMark}>
+              <MdCheck size={16} />
+            </span>
+            <span>
+              {labels != undefined ? labels[index] : value.toString()}
+            </span>
           </label>
         ))}
       </div>

@@ -1,7 +1,12 @@
+import { useRef } from "react";
+import { useTranslation } from "react-i18next";
+
 import type { Fuda } from "@/features/types";
 import { getOtherPlayer } from "@/features/game-logic/utils";
 import SmallFudaFront from "@/assets/small_fuda_front.png";
 import SmallFudaBack from "@/assets/small_fuda_back.png";
+
+import YakuHintModal from "@/components/YakuHintModal/YakuHintModal";
 
 import styles from "./YakuDisplay.module.scss";
 
@@ -28,6 +33,10 @@ function YakuDisplay({
   exact = false,
   min = 1,
 }: YakuDisplayProps) {
+  const { t } = useTranslation();
+
+  const hintModalRef = useRef<HTMLDialogElement>(null);
+
   const playerFuda = capturedFuda[player];
   const opponentFuda = capturedFuda[getOtherPlayer(player)];
   const fudaCount = yakuFuda.length;
@@ -57,31 +66,45 @@ function YakuDisplay({
     possible = false;
   }
 
+  const handleOpenHintModal = () => {
+    hintModalRef.current?.showModal();
+  };
+
+  const pointsText = `${points}${bonus > 0 ? ` +${bonus}` : ""}`;
+
   if (possible && playerYakuFuda >= min) {
     return (
-      <div className={styles.yakuDisplay}>
-        <span>{name}</span>
-        <span>
-          Points: {points} {bonus > 0 && `+${bonus}`}
-        </span>
-        <div className={styles.line}>
-          <div className={styles.cardMeter}>
-            {Array.from({ length: playerYakuFuda }, (_v, k) => (
-              <img src={SmallFudaFront} key={k} className={styles.cardIcon} />
-            ))}
-            {Array.from({ length: target - playerYakuFuda }, (_v, k) => (
-              <img
-                src={SmallFudaBack}
-                key={playerYakuFuda + k}
-                className={styles.cardIcon}
-              />
-            ))}
+      <>
+        <YakuHintModal
+          name={name}
+          fuda={yakuFuda}
+          player={player}
+          exact={exact}
+          target={target}
+          ref={hintModalRef}
+        />
+        <button className={styles.yakuDisplay} onClick={handleOpenHintModal}>
+          <span>{name}</span>
+          <span>{t("game.points", { points: pointsText })}</span>
+          <div className={styles.line}>
+            <div className={styles.cardMeter}>
+              {Array.from({ length: playerYakuFuda }, (_v, k) => (
+                <img src={SmallFudaFront} key={k} className={styles.cardIcon} />
+              ))}
+              {Array.from({ length: target - playerYakuFuda }, (_v, k) => (
+                <img
+                  src={SmallFudaBack}
+                  key={playerYakuFuda + k}
+                  className={styles.cardIcon}
+                />
+              ))}
+            </div>
+            <span>
+              {playerYakuFuda}/{target}
+            </span>
           </div>
-          <span>
-            {playerYakuFuda}/{target}
-          </span>
-        </div>
-      </div>
+        </button>
+      </>
     );
   }
 }

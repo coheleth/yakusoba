@@ -1,0 +1,81 @@
+{
+  "general": {
+    "title": "YakuSoba",
+    "description": "Simple score tracker for the Hanafuda game Koi-Koi.",
+    "hint_dark_mode": "Toggle Dark Mode"
+  },
+  "home": {
+    "heading_settings": "Settings",
+    "label_rounds": "Rounds",
+    "label_sake_yaku": "Sake yaku",
+    "label_sake_chaff": "Sake counts as chaff",
+    "label_alt_scoring": "Alternative Scoring",
+    "label_language": "Language",
+    "option_enabled": "Enabled",
+    "option_disabled": "Disabled",
+    "button_start_match": "Start Match"
+  },
+  "round_start": {
+    "heading": "Round {{round}} of {{maxRounds}}",
+    "player": "Player {{player}} Starts",
+    "button_start": "Start"
+  },
+  "game": {
+    "open_dashboard": "Open Dashboard",
+    "close_dashboard": "Close Dashboard",
+    "round": "Round {{round}} of {{maxRounds}}",
+    "player_turn": "Player {{player}}'s Turn",
+    "from_hand": "Play a Card from Your Hand",
+    "from_pile": "Play a Card from the Pile",
+    "player": "Player {{player}}",
+    "score": "Score:",
+    "points": "Points: {{points}}",
+    "yaku_hint_exact": "Capture all of the following:",
+    "yaku_hint_target": "Capture {{target}} of the following:",
+    "yaku_hint_close": "Close"
+  },
+  "month_selector": {
+    "skip": "No Capture (Skip)",
+    "skip_dialog": "Skip This Capture?",
+    "confirm_skip": "Skip",
+    "cancel_skip": "Cancel"
+  },
+  "fuda_selector": {
+    "back": "Back to Month Selection",
+    "confirm": "Confirm"
+  },
+  "yaku_formed": {
+    "title": "Player {{player}} Has Formed a New Yaku",
+    "label_yaku": "Yaku",
+    "label_points": "Points",
+    "label_total": "Total:",
+    "bonus_seven": "7 Points or More",
+    "bonus_koi_koi": "Opponent Called Koi-Koi",
+    "button_koi_koi": "Koi-Koi",
+    "button_end": "End Round"
+  },
+  "game_over": {
+    "title": "Game Over",
+    "winner": "Player {{winner}} Wins",
+    "heading_score": "Score:",
+    "label_round": "Round",
+    "label_player": "P{{player}}",
+    "label_total": "Total:",
+    "button_restart": "Back to Start"
+  },
+  "yaku": {
+    "five_brights": "5 Brights",
+    "four_brights": "4 Brights",
+    "rainy_brights": "Rainy Brights",
+    "three_brights": "3 Brights",
+    "sake_sakura": "Hanamizake",
+    "sake_moon": "Tsukimizake",
+    "poetry_ribbons": "Poetry Ribbons",
+    "blue_ribbons": "Blue Ribbons",
+    "poetry_blue_ribbons": "Poetry + Blue Ribbons",
+    "ribbons": "Ribbons",
+    "inu_shika_chou": "Inu/Shika/Chō",
+    "animals": "Animals",
+    "chaff": "Chaff"
+  }
+}

@@ -1,9 +1,11 @@
 import type { Fuda } from "@/features/types";
+
 import fudaData from "@/assets/fudaData.json";
+
 import MonthCard from "@/components/MonthCard/MonthCard";
+import ConfirmSkipModal from "@/components/ConfirmSkipModal/ConfirmSkipModal";
 
 import styles from "./MonthSelector.module.scss";
-import ConfirmSkipModal from "@/components/ConfirmSkipModal/ConfirmSkipModal";
 
 function MonthSelector() {
   const months = [];

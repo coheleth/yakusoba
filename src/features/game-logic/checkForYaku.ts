@@ -47,62 +47,66 @@ function checkForYaku() {
 
   if (brights == 5) {
     // Five Brights
-    yaku.push({ name: "five_brights", score: altScoring ? 10 : 15 });
+    yaku.push({ name: "yaku.five_brights", score: altScoring ? 10 : 15 });
   } else if (brights == 4) {
     // Four Brights
-    yaku.push({ name: "four_brights", score: 8 });
+    yaku.push({ name: "yaku.four_brights", score: 8 });
   } else if (brights == 3) {
     if (rainMan) {
       // Rainy Brights
-      yaku.push({ name: "rainy_brights", score: 7 });
+      yaku.push({ name: "yaku.rainy_brights", score: 7 });
     } else {
       // Three Brights
-      yaku.push({ name: "three_brights", score: altScoring ? 5 : 6 });
+      yaku.push({ name: "yaku.three_brights", score: altScoring ? 5 : 6 });
     }
   }
 
   if (sake && sakeYaku) {
     if (sakura) {
       // Hanamizake
-      yaku.push({ name: "hanamizake", score: 5 });
+      yaku.push({ name: "yaku.sake_sakura", score: 5 });
     }
     if (moon) {
       // Tsukimizake
-      yaku.push({ name: "tsukimizake", score: 5 });
+      yaku.push({ name: "yaku.sake_moon", score: 5 });
     }
   }
 
   if (poetryRibbons == 3 && blueRibbons == 3) {
     // Poetry + Blue Ribbons
     const extraRibbons = Math.max(ribbons - 6, 0);
-    yaku.push({ name: "poetry_blue_ribbons", score: 10, bonus: extraRibbons });
+    yaku.push({
+      name: "yaku.poetry_blue_ribbons",
+      score: 10,
+      bonus: extraRibbons,
+    });
   } else if (poetryRibbons == 3) {
     // Poetry Ribbons
     const extraRibbons = Math.max(ribbons - 3, 0);
-    yaku.push({ name: "poetry_ribbons", score: 5, bonus: extraRibbons });
+    yaku.push({ name: "yaku.poetry_ribbons", score: 5, bonus: extraRibbons });
   } else if (blueRibbons == 3) {
     // Blue Ribbons
     const extraRibbons = Math.max(ribbons - 3, 0);
-    yaku.push({ name: "blue_ribbons", score: 5, bonus: extraRibbons });
+    yaku.push({ name: "yaku.blue_ribbons", score: 5, bonus: extraRibbons });
   } else if (ribbons >= 5) {
     // Ribbons
     const extraRibbons = Math.max(ribbons - 5, 0);
-    yaku.push({ name: "ribbons", score: 1, bonus: extraRibbons });
+    yaku.push({ name: "yaku.ribbons", score: 1, bonus: extraRibbons });
   }
 
   if (inuShikaChou == 3) {
     // Inu Shika Chou
     const extraAnimals = Math.max(animals - 3, 0);
-    yaku.push({ name: "inu_shika_chou", score: 5, bonus: extraAnimals });
+    yaku.push({ name: "yaku.inu_shika_chou", score: 5, bonus: extraAnimals });
   } else if (animals >= 5) {
     const extraAnimals = Math.max(animals - 5, 0);
-    yaku.push({ name: "animals", score: 1, bonus: extraAnimals });
+    yaku.push({ name: "yaku.animals", score: 1, bonus: extraAnimals });
   }
 
   if (chaff >= 10) {
     // Chaff
     const extraChaff = Math.max(chaff - 10, 0);
-    yaku.push({ name: "chaff", score: 1, bonus: extraChaff });
+    yaku.push({ name: "yaku.chaff", score: 1, bonus: extraChaff });
   }
 
   let score = yaku.reduce(

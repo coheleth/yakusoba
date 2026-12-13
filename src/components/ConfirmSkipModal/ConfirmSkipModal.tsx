@@ -1,11 +1,16 @@
 import { useRef } from "react";
+import { useTranslation } from "react-i18next";
+
 import { proceed } from "@/features/game-logic/mainLogic";
+
 import Button from "@/components/Button/Button";
 import Modal from "@/components/Modal/Modal";
 
 import styles from "./ConfirmSkipModal.module.scss";
 
 function ConfirmSkipModal() {
+  const { t } = useTranslation();
+
   const confirmSkipModalRef = useRef<HTMLDialogElement>(null);
 
   const handleOpenModal = () => {
@@ -14,7 +19,7 @@ function ConfirmSkipModal() {
 
   const handleConfirmSkip = () => {
     confirmSkipModalRef.current?.close();
-    proceed;
+    proceed();
   };
 
   const handleCancelSkip = () => {
@@ -23,13 +28,15 @@ function ConfirmSkipModal() {
 
   return (
     <>
-      <Button onClick={handleOpenModal}>Skip Capture</Button>
+      <Button onClick={handleOpenModal}>{t("month_selector.skip")}</Button>
       <Modal ref={confirmSkipModalRef}>
-        <h3>Skip Capture?</h3>
+        <h3>{t("month_selector.skip_dialog")}</h3>
         <div className={styles.actions}>
-          <Button onClick={handleConfirmSkip}>Skip</Button>
+          <Button onClick={handleConfirmSkip}>
+            {t("month_selector.confirm_skip")}
+          </Button>
           <Button onClick={handleCancelSkip} primary>
-            Cancel
+            {t("month_selector.cancel_skip")}
           </Button>
         </div>
       </Modal>

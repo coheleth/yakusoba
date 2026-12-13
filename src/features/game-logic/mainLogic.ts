@@ -65,5 +65,13 @@ export function winRound(player: number) {
   store.dispatch(playersStore.resetRound());
   store.dispatch(matchStore.setPileTurn(false));
   store.dispatch(matchStore.incrementRound());
-  navigation.goTo("/round-start");
+
+  const round = store.getState().match.round;
+  const maxRounds = store.getState().rules.rounds;
+
+  if (round == maxRounds) {
+    navigation.goTo("/game-over");
+  } else {
+    navigation.goTo("/round-start");
+  }
 }

@@ -1,12 +1,17 @@
-import Button from "@/components/Button/Button";
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+
 import { startMatch } from "@/features/game-logic/mainLogic";
 import { useAppSelector } from "@/features/hooks";
 
-import styles from "./Home.module.scss";
+import Button from "@/components/Button/Button";
 import ChipSelector from "@/components/ChipSelector/ChipSelector";
-import { useState } from "react";
+
+import styles from "./Home.module.scss";
 
 function Home() {
+  const { t } = useTranslation();
+
   const rules = useAppSelector((state) => state.rules);
   const defaultRounds = rules.rounds;
   const defaultSakeYaku = rules.sakeYaku ? "true" : "false";
@@ -22,17 +27,19 @@ function Home() {
     startMatch({ rounds, sakeYaku, sakeChaff, altScoring });
   };
 
+  const labelOnOff = [t("home.option_enabled"), t("home.option_disabled")];
+
   return (
     <main className={styles.home}>
       <div className={styles.panel}>
         <div>
-          <h1>YakuSoba</h1>
-          <p>Simple score tracker for the Hanafuda game Koi-Koi.</p>
+          <h1>{t("general.title")}</h1>
+          <p>{t("general.description")}</p>
         </div>
         <div className={styles.ruleset}>
-          <h2>Settings</h2>
+          <h2>{t("home.heading_settings")}</h2>
           <ChipSelector
-            legend="Rounds"
+            legend={t("home.label_rounds")}
             values={[1, 3, 6, 12]}
             defaultValue={defaultRounds}
             onChange={(value) => {
@@ -40,34 +47,34 @@ function Home() {
             }}
           />
           <ChipSelector
-            legend="Sake Yaku"
+            legend={t("home.label_sake_yaku")}
             values={["true", "false"]}
-            labels={["Enabled", "Disabled"]}
+            labels={labelOnOff}
             defaultValue={defaultSakeYaku}
             onChange={(value) => {
               setSakeYaku(value == "true");
             }}
           />
           <ChipSelector
-            legend="Sake counts as Chaff"
+            legend={t("home.label_sake_chaff")}
             values={["true", "false"]}
-            labels={["Enabled", "Disabled"]}
+            labels={labelOnOff}
             defaultValue={defaultSakeChaff}
             onChange={(value) => {
               setSakeChaff(value == "true");
             }}
           />
           <ChipSelector
-            legend="Alternative Scoring"
+            legend={t("home.label_alt_scoring")}
             values={["true", "false"]}
-            labels={["Enabled", "Disabled"]}
+            labels={labelOnOff}
             defaultValue={defaultAltScoring}
             onChange={(value) => {
               setAltScoring(value == "true");
             }}
           />
           <ChipSelector
-            legend="Language"
+            legend={t("home.label_language")}
             values={["en", "pt"]}
             labels={["English", "Português"]}
             defaultValue={"en"}
@@ -75,7 +82,7 @@ function Home() {
           />
         </div>
         <Button primary fillWidth onClick={handleStart}>
-          Start Match
+          {t("home.button_start_match")}
         </Button>
       </div>
     </main>

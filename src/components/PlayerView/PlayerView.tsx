@@ -2,12 +2,15 @@ import { useAppSelector } from "@/features/hooks";
 import styles from "./PlayerView.module.scss";
 import YakuDisplay from "../YakuDisplay/YakuDisplay";
 import yaku from "@/features/game-logic/yaku";
+import { useTranslation } from "react-i18next";
 
 interface PlayerViewProps {
   player: number;
 }
 
 function PlayerView({ player }: PlayerViewProps) {
+  const { t } = useTranslation();
+
   const score = useAppSelector((state) => state.players[player].score);
   const koiKoi = useAppSelector((state) => state.players[player].koiKoi);
   const playerFuda = useAppSelector((state) => state.players[player].fuda);
@@ -43,25 +46,31 @@ function PlayerView({ player }: PlayerViewProps) {
       <div className={styles.playerCard}>
         <div className={styles.playerCardHead}>
           {koiKoi && <span className={styles.koiKoiIndicator}>KoiKoi</span>}
-          <h2>Player {player + 1}</h2>
+          <h2>{t("game.player", { player: player + 1 })}</h2>
         </div>
         <div className={styles.playerCardBody}>
           <div className={styles.inline}>
-            <span>Score:</span>
+            <span>{t("game.score")}</span>
             <span className={styles.score}>{totalScore}</span>
           </div>
 
           <div className={styles.inline}>
             <div className={styles.bigAngryNumberWrapper}>
-              <span className={styles.bigAngryNumberLabel}>Ribbons</span>
+              <span className={styles.bigAngryNumberLabel}>
+                {t("yaku.ribbons")}
+              </span>
               <span>{ribbonCount}/5</span>
             </div>
             <div className={styles.bigAngryNumberWrapper}>
-              <span className={styles.bigAngryNumberLabel}>Animals</span>
+              <span className={styles.bigAngryNumberLabel}>
+                {t("yaku.animals")}
+              </span>
               <span>{animalCount}/5</span>
             </div>
             <div className={styles.bigAngryNumberWrapper}>
-              <span className={styles.bigAngryNumberLabel}>Chaff</span>
+              <span className={styles.bigAngryNumberLabel}>
+                {t("yaku.chaff")}
+              </span>
               <span>{chaffCount}/10</span>
             </div>
           </div>
@@ -70,7 +79,7 @@ function PlayerView({ player }: PlayerViewProps) {
       <div className={styles.yakuList}>
         {capturedBrights == 4 && (
           <YakuDisplay
-            name="Five Brights"
+            name={t("yaku.five_brights")}
             points={15}
             yakuFuda={yaku.rainyBrights}
             player={player}
@@ -81,7 +90,7 @@ function PlayerView({ player }: PlayerViewProps) {
         )}
         {capturedBrights == 3 && (
           <YakuDisplay
-            name="Four Brights"
+            name={t("yaku.four_brights")}
             points={8}
             yakuFuda={yaku.brights}
             player={player}
@@ -91,7 +100,7 @@ function PlayerView({ player }: PlayerViewProps) {
         )}
         {capturedFuda[player].includes(yaku.rainMan) && (
           <YakuDisplay
-            name="Four Rainy Brights"
+            name={t("yaku.rainy_brights")}
             points={7}
             yakuFuda={yaku.rainyBrights}
             player={player}
@@ -101,7 +110,7 @@ function PlayerView({ player }: PlayerViewProps) {
         )}
         {capturedBrights < 3 && (
           <YakuDisplay
-            name="Three Brights"
+            name={t("yaku.three_brights")}
             points={6}
             yakuFuda={yaku.brights}
             player={player}
@@ -111,7 +120,7 @@ function PlayerView({ player }: PlayerViewProps) {
         )}
 
         <YakuDisplay
-          name="Poetry + Blue Ribbons"
+          name={t("yaku.poetry_blue_ribbons")}
           points={10}
           yakuFuda={[...yaku.poetryRibbons, ...yaku.blueRibbons]}
           bonusFuda={yaku.ribbons}
@@ -121,51 +130,56 @@ function PlayerView({ player }: PlayerViewProps) {
           exact
         />
         <YakuDisplay
-          name="Poetry Ribbons"
+          name={t("yaku.poetry_ribbons")}
           points={5}
           yakuFuda={yaku.poetryRibbons}
           bonusFuda={yaku.ribbons}
           player={player}
           capturedFuda={capturedFuda}
           target={3}
+          exact
         />
         <YakuDisplay
-          name="Blue Ribbons"
+          name={t("yaku.blue_ribbons")}
           points={5}
           yakuFuda={yaku.blueRibbons}
           bonusFuda={yaku.ribbons}
           player={player}
           capturedFuda={capturedFuda}
           target={3}
+          exact
         />
         {capturedFuda[player].includes(yaku.sake) && (
           <>
             <YakuDisplay
-              name="Sake + Sakura"
+              name={t("yaku.sake_sakura")}
               points={5}
               yakuFuda={yaku.sakeSakura}
               player={player}
               capturedFuda={capturedFuda}
               target={2}
+              exact
             />
             <YakuDisplay
-              name="Sake + Moon"
+              name={t("yaku.sake_moon")}
               points={5}
               yakuFuda={yaku.sakeMoon}
               player={player}
               capturedFuda={capturedFuda}
               target={2}
+              exact
             />
           </>
         )}
         <YakuDisplay
-          name="Inu/Shika/Chou"
+          name={t("yaku.inu_shika_chou")}
           points={5}
           yakuFuda={yaku.inuShikaChou}
           bonusFuda={yaku.animals}
           player={player}
           capturedFuda={capturedFuda}
           target={3}
+          exact
         />
       </div>
     </div>

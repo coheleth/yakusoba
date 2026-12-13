@@ -6,6 +6,7 @@ import { store } from "@/features/store";
 import { Navigator } from "@/features/game-logic/navigation.ts";
 import "@/styles/index.scss";
 import App from "@/App.tsx";
+import "@/i18n";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
