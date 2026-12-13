@@ -7,9 +7,9 @@
   "home": {
     "heading_settings": "Settings",
     "label_rounds": "Rounds",
-    "label_sake_yaku": "Sake yaku",
-    "label_sake_chaff": "Sake counts as chaff",
-    "label_alt_scoring": "Alternative Scoring",
+    "label_sake_yaku": "Sake yaku (Hanamizake, Tsukimizake)",
+    "label_sake_chaff": "Sake also counts as chaff",
+    "label_alt_scoring": "Alternative Scoring (Nintendo rules)",
     "label_language": "Language",
     "option_enabled": "Enabled",
     "option_disabled": "Disabled",
@@ -30,6 +30,8 @@
     "player": "Player {{player}}",
     "score": "Score:",
     "points": "Points: {{points}}",
+    "yaku_hint": "View Info on Yaku {{yaku}}",
+    "yaku_hint_info": "Click a yaku to view its cards",
     "yaku_hint_exact": "Capture all of the following:",
     "yaku_hint_target": "Capture {{target}} of the following:",
     "yaku_hint_close": "Close"

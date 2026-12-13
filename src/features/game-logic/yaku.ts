@@ -4,7 +4,7 @@ import fudaData from "@/assets/fudaData.json";
 
 const allFuda = fudaData.fuda as Fuda[];
 
-const yaku = {
+export const yaku = {
   brights: allFuda.filter((fuda) => fuda.type?.includes("bright")),
   rainMan: allFuda.filter((fuda) => fuda.type?.includes("rain_man"))[0],
   get rainyBrights() {
@@ -34,4 +34,24 @@ const yaku = {
   },
 };
 
-export default yaku;
+export function getYakuScore() {
+  const altScoring = store.getState().rules.altScoring;
+
+  const scores = {
+    fiveBrights: altScoring ? 10 : 15,
+    fourBrights: 8,
+    rainyBrights: 7,
+    threeBrights: altScoring ? 5 : 6,
+    sakeSakura: 5,
+    sakeMoon: 5,
+    poetryBlueRibbons: 10,
+    poetryRibbons: 5,
+    blueRibbons: 5,
+    ribbons: 1,
+    inuShikaChou: 5,
+    animals: 1,
+    chaff: 1,
+  };
+
+  return scores;
+}

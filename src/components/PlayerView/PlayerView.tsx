@@ -1,8 +1,10 @@
-import { useAppSelector } from "@/features/hooks";
-import styles from "./PlayerView.module.scss";
-import YakuDisplay from "../YakuDisplay/YakuDisplay";
-import yaku from "@/features/game-logic/yaku";
 import { useTranslation } from "react-i18next";
+
+import { useAppSelector } from "@/features/hooks";
+import YakuDisplay from "@/components/YakuDisplay/YakuDisplay";
+import { getYakuScore, yaku } from "@/features/game-logic/yaku";
+
+import styles from "./PlayerView.module.scss";
 
 interface PlayerViewProps {
   player: number;
@@ -80,7 +82,7 @@ function PlayerView({ player }: PlayerViewProps) {
         {capturedBrights == 4 && (
           <YakuDisplay
             name={t("yaku.five_brights")}
-            points={15}
+            points={getYakuScore().fiveBrights}
             yakuFuda={yaku.rainyBrights}
             player={player}
             capturedFuda={capturedFuda}
@@ -91,7 +93,7 @@ function PlayerView({ player }: PlayerViewProps) {
         {capturedBrights == 3 && (
           <YakuDisplay
             name={t("yaku.four_brights")}
-            points={8}
+            points={getYakuScore().fourBrights}
             yakuFuda={yaku.brights}
             player={player}
             capturedFuda={capturedFuda}
@@ -101,7 +103,7 @@ function PlayerView({ player }: PlayerViewProps) {
         {capturedFuda[player].includes(yaku.rainMan) && (
           <YakuDisplay
             name={t("yaku.rainy_brights")}
-            points={7}
+            points={getYakuScore().rainyBrights}
             yakuFuda={yaku.rainyBrights}
             player={player}
             capturedFuda={capturedFuda}
@@ -111,7 +113,7 @@ function PlayerView({ player }: PlayerViewProps) {
         {capturedBrights < 3 && (
           <YakuDisplay
             name={t("yaku.three_brights")}
-            points={6}
+            points={getYakuScore().threeBrights}
             yakuFuda={yaku.brights}
             player={player}
             capturedFuda={capturedFuda}
@@ -121,7 +123,7 @@ function PlayerView({ player }: PlayerViewProps) {
 
         <YakuDisplay
           name={t("yaku.poetry_blue_ribbons")}
-          points={10}
+          points={getYakuScore().poetryBlueRibbons}
           yakuFuda={[...yaku.poetryRibbons, ...yaku.blueRibbons]}
           bonusFuda={yaku.ribbons}
           player={player}
@@ -131,7 +133,7 @@ function PlayerView({ player }: PlayerViewProps) {
         />
         <YakuDisplay
           name={t("yaku.poetry_ribbons")}
-          points={5}
+          points={getYakuScore().poetryRibbons}
           yakuFuda={yaku.poetryRibbons}
           bonusFuda={yaku.ribbons}
           player={player}
@@ -141,7 +143,7 @@ function PlayerView({ player }: PlayerViewProps) {
         />
         <YakuDisplay
           name={t("yaku.blue_ribbons")}
-          points={5}
+          points={getYakuScore().blueRibbons}
           yakuFuda={yaku.blueRibbons}
           bonusFuda={yaku.ribbons}
           player={player}
@@ -153,7 +155,7 @@ function PlayerView({ player }: PlayerViewProps) {
           <>
             <YakuDisplay
               name={t("yaku.sake_sakura")}
-              points={5}
+              points={getYakuScore().sakeSakura}
               yakuFuda={yaku.sakeSakura}
               player={player}
               capturedFuda={capturedFuda}
@@ -162,7 +164,7 @@ function PlayerView({ player }: PlayerViewProps) {
             />
             <YakuDisplay
               name={t("yaku.sake_moon")}
-              points={5}
+              points={getYakuScore().sakeMoon}
               yakuFuda={yaku.sakeMoon}
               player={player}
               capturedFuda={capturedFuda}
@@ -173,7 +175,7 @@ function PlayerView({ player }: PlayerViewProps) {
         )}
         <YakuDisplay
           name={t("yaku.inu_shika_chou")}
-          points={5}
+          points={getYakuScore().inuShikaChou}
           yakuFuda={yaku.inuShikaChou}
           bonusFuda={yaku.animals}
           player={player}

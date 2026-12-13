@@ -83,7 +83,11 @@ function YakuDisplay({
           target={target}
           ref={hintModalRef}
         />
-        <button className={styles.yakuDisplay} onClick={handleOpenHintModal}>
+        <button
+          className={styles.yakuDisplay}
+          onClick={handleOpenHintModal}
+          aria-label={t("game.yaku_hint", { yaku: t(name) })}
+        >
           <span>{name}</span>
           <span>{t("game.points", { points: pointsText })}</span>
           <div className={styles.line}>

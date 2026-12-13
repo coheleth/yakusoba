@@ -39,6 +39,7 @@ function Dashboard({ onClose }: DashboardProps) {
         <PlayerView player={0} />
         <PlayerView player={1} />
       </div>
+      <div className={styles.yakuHintInfo}>{t("game.yaku_hint_info")}</div>
     </div>
   );
 }

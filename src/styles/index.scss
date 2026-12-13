@@ -65,3 +65,14 @@ h3 {
 a {
   color: var(--col-main);
 }
+
+::-webkit-scrollbar {
+  width: 4px;
+  background: var(--col-tonal);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--col-foreground);
+  border-radius: 2px;
+}

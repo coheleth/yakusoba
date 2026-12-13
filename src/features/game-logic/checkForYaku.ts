@@ -2,12 +2,12 @@ import type { Yaku } from "@/features/types";
 import { store } from "@/features/store";
 import { setPotentialScore } from "../stores/Players";
 import { getOtherPlayer } from "./utils";
+import { getYakuScore } from "./yaku";
 
 function checkForYaku() {
   const player = store.getState().match.playerTurn;
   const playerFuda = store.getState().players[player].fuda;
   const previousScore = store.getState().players[player].potentialScore;
-  const altScoring = store.getState().rules.altScoring;
   const sakeYaku = store.getState().rules.sakeYaku;
   const sakeChaff = store.getState().rules.sakeChaff;
   const otherPlayerKoiKoi =
@@ -47,28 +47,34 @@ function checkForYaku() {
 
   if (brights == 5) {
     // Five Brights
-    yaku.push({ name: "yaku.five_brights", score: altScoring ? 10 : 15 });
+    yaku.push({ name: "yaku.five_brights", score: getYakuScore().fiveBrights });
   } else if (brights == 4) {
     // Four Brights
-    yaku.push({ name: "yaku.four_brights", score: 8 });
+    yaku.push({ name: "yaku.four_brights", score: getYakuScore().fourBrights });
   } else if (brights == 3) {
     if (rainMan) {
       // Rainy Brights
-      yaku.push({ name: "yaku.rainy_brights", score: 7 });
+      yaku.push({
+        name: "yaku.rainy_brights",
+        score: getYakuScore().rainyBrights,
+      });
     } else {
       // Three Brights
-      yaku.push({ name: "yaku.three_brights", score: altScoring ? 5 : 6 });
+      yaku.push({
+        name: "yaku.three_brights",
+        score: getYakuScore().threeBrights,
+      });
     }
   }
 
   if (sake && sakeYaku) {
     if (sakura) {
       // Hanamizake
-      yaku.push({ name: "yaku.sake_sakura", score: 5 });
+      yaku.push({ name: "yaku.sake_sakura", score: getYakuScore().sakeSakura });
     }
     if (moon) {
       // Tsukimizake
-      yaku.push({ name: "yaku.sake_moon", score: 5 });
+      yaku.push({ name: "yaku.sake_moon", score: getYakuScore().sakeMoon });
     }
   }
 
@@ -77,36 +83,60 @@ function checkForYaku() {
     const extraRibbons = Math.max(ribbons - 6, 0);
     yaku.push({
       name: "yaku.poetry_blue_ribbons",
-      score: 10,
+      score: getYakuScore().poetryBlueRibbons,
       bonus: extraRibbons,
     });
   } else if (poetryRibbons == 3) {
     // Poetry Ribbons
     const extraRibbons = Math.max(ribbons - 3, 0);
-    yaku.push({ name: "yaku.poetry_ribbons", score: 5, bonus: extraRibbons });
+    yaku.push({
+      name: "yaku.poetry_ribbons",
+      score: getYakuScore().poetryRibbons,
+      bonus: extraRibbons,
+    });
   } else if (blueRibbons == 3) {
     // Blue Ribbons
     const extraRibbons = Math.max(ribbons - 3, 0);
-    yaku.push({ name: "yaku.blue_ribbons", score: 5, bonus: extraRibbons });
+    yaku.push({
+      name: "yaku.blue_ribbons",
+      score: getYakuScore().blueRibbons,
+      bonus: extraRibbons,
+    });
   } else if (ribbons >= 5) {
     // Ribbons
     const extraRibbons = Math.max(ribbons - 5, 0);
-    yaku.push({ name: "yaku.ribbons", score: 1, bonus: extraRibbons });
+    yaku.push({
+      name: "yaku.ribbons",
+      score: getYakuScore().ribbons,
+      bonus: extraRibbons,
+    });
   }
 
   if (inuShikaChou == 3) {
     // Inu Shika Chou
     const extraAnimals = Math.max(animals - 3, 0);
-    yaku.push({ name: "yaku.inu_shika_chou", score: 5, bonus: extraAnimals });
+    yaku.push({
+      name: "yaku.inu_shika_chou",
+      score: getYakuScore().inuShikaChou,
+      bonus: extraAnimals,
+    });
   } else if (animals >= 5) {
     const extraAnimals = Math.max(animals - 5, 0);
-    yaku.push({ name: "yaku.animals", score: 1, bonus: extraAnimals });
+    yaku.push({
+      name: "yaku.animals",
+      score: getYakuScore().animals,
+      bonus: extraAnimals,
+    });
   }
 
   if (chaff >= 10) {
     // Chaff
     const extraChaff = Math.max(chaff - 10, 0);
-    yaku.push({ name: "yaku.chaff", score: 1, bonus: extraChaff });
+    yaku.push({
+      name: "yaku.chaff",
+      score: getYakuScore().chaff,
+      bonus: extraChaff,
+    });
   }
 
   let score = yaku.reduce(

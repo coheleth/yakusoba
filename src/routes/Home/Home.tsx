@@ -73,13 +73,6 @@ function Home() {
               setAltScoring(value == "true");
             }}
           />
-          <ChipSelector
-            legend={t("home.label_language")}
-            values={["en", "pt"]}
-            labels={["English", "Português"]}
-            defaultValue={"en"}
-            onChange={() => {}}
-          />
         </div>
         <Button primary fillWidth onClick={handleStart}>
           {t("home.button_start_match")}
