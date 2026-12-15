@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Route, Routes } from "react-router";
+import { useTranslation } from "react-i18next";
 
 import { useAppSelector } from "@/features/hooks";
 
@@ -12,6 +13,8 @@ import FudaSelector from "@/routes/FudaSelector/FudaSelector";
 import GameOver from "@/routes/GameOver/GameOver";
 
 function App() {
+  const { t } = useTranslation();
+
   const matchStarted = useAppSelector((state) => state.match.started);
 
   const confirmQuit = (e: BeforeUnloadEvent) => {
@@ -27,17 +30,21 @@ function App() {
   }, [matchStarted]);
 
   return (
-    <Routes>
-      <Route element={<Layout />}>
-        <Route index element={<Home />} />
-        <Route path="round-start" element={<RoundStart />} />
-        <Route path="game" element={<Game />}>
-          <Route index element={<MonthSelector />} />
-          <Route path=":month" element={<FudaSelector />} />
+    <>
+      <title>{t("general.title_long")}</title>
+      <meta name="description" content={t("general.description")} />
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<Home />} />
+          <Route path="round-start" element={<RoundStart />} />
+          <Route path="game" element={<Game />}>
+            <Route index element={<MonthSelector />} />
+            <Route path=":month" element={<FudaSelector />} />
+          </Route>
+          <Route path="game-over" element={<GameOver />} />
         </Route>
-        <Route path="game-over" element={<GameOver />} />
-      </Route>
-    </Routes>
+      </Routes>
+    </>
   );
 }
 

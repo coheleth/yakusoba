@@ -1,6 +1,7 @@
 {
   "general": {
     "title": "YakuSoba",
+    "title_long": "YakuSoba - Koi-Koi score tracker",
     "description": "Simple score tracker for the Hanafuda game Koi-Koi."
   },
   "header": {
