@@ -86,10 +86,10 @@ function YakuDisplay({
         <button
           className={styles.yakuDisplay}
           onClick={handleOpenHintModal}
-          aria-label={t("game.yaku_hint", { yaku: t(name) })}
+          aria-label={t("yaku_display.yaku_hint", { yaku: t(name) })}
         >
           <span>{name}</span>
-          <span>{t("game.points", { points: pointsText })}</span>
+          <span>{t("yaku_display.points", { points: pointsText })}</span>
           <div className={styles.line}>
             <div className={styles.cardMeter}>
               {Array.from({ length: playerYakuFuda }, (_v, k) => (

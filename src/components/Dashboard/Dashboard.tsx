@@ -27,19 +27,21 @@ function Dashboard({ onClose }: DashboardProps) {
     <div className={styles.dashboard}>
       <div className={styles.closeButton}>
         <Button primary fillWidth onClick={handleClose}>
-          {t("game.close_dashboard")}
+          {t("dashboard.close_dashboard")}
         </Button>
       </div>
       <div className={styles.heading}>
-        <span>{t("game.round", { round, maxRounds })}</span>
-        <h1>{t("game.player_turn", { player })}</h1>
-        <span>{pileTurn ? t("game.from_pile") : t("game.from_hand")}</span>
+        <span>{t("dashboard.round", { round, maxRounds })}</span>
+        <h1>{t("dashboard.player_turn", { player })}</h1>
+        <span>
+          {pileTurn ? t("dashboard.from_pile") : t("dashboard.from_hand")}
+        </span>
       </div>
       <div className={styles.playerViewContainer}>
         <PlayerView player={0} />
         <PlayerView player={1} />
       </div>
-      <div className={styles.yakuHintInfo}>{t("game.yaku_hint_info")}</div>
+      <div className={styles.yakuHintInfo}>{t("dashboard.yaku_hint_info")}</div>
     </div>
   );
 }

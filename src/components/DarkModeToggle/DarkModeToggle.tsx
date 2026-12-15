@@ -12,7 +12,7 @@ function DarkModeToggle() {
   return (
     <label
       className={styles.darkModeSwitch}
-      aria-label={t("general.hint_dark_mode")}
+      aria-label={t("header.hint_dark_mode")}
     >
       <input type="checkbox" name="toggle-dark-mode" />
       <span className={styles.dark}>

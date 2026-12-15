@@ -54,12 +54,14 @@ function YakuFormedModal() {
 
   return (
     <Modal ref={yakuFormedModalRef} className={styles.yakuFormedModal}>
-      <h2>{t("yaku_formed.title", { player: player + 1 })}</h2>
+      <h2>{t("yaku_formed_modal.title", { player: player + 1 })}</h2>
       <table className={styles.scoreTable}>
         <thead>
           <tr>
-            <th>{t("yaku_formed.label_yaku")}</th>
-            <th className={styles.center}>{t("yaku_formed.label_points")}</th>
+            <th>{t("yaku_formed_modal.label_yaku")}</th>
+            <th className={styles.center}>
+              {t("yaku_formed_modal.label_points")}
+            </th>
           </tr>
         </thead>
         <tbody>
@@ -75,29 +77,31 @@ function YakuFormedModal() {
 
           {sevenOrMore && (
             <tr>
-              <td>{t("yaku_formed.bonus_seven")}</td>
+              <td>{t("yaku_formed_modal.bonus_seven")}</td>
               <td className={styles.center}>x2</td>
             </tr>
           )}
 
           {otherPlayerKoiKoi && (
             <tr>
-              <td>{t("yaku_formed.bonus_koi_koi")}</td>
+              <td>{t("yaku_formed_modal.bonus_koi_koi")}</td>
               <td className={styles.center}>x2</td>
             </tr>
           )}
 
           <tr className={styles.totalRow}>
-            <td>{t("yaku_formed.label_total")}</td>
+            <td>{t("yaku_formed_modal.label_total")}</td>
             <td className={styles.center}>{score}</td>
           </tr>
         </tbody>
       </table>
       <div className={styles.actions}>
         <Button onClick={handleKoiKoi}>
-          {t("yaku_formed.button_koi_koi")}
+          {t("yaku_formed_modal.button_koi_koi")}
         </Button>
-        <Button onClick={handleEndRound}>{t("yaku_formed.button_end")}</Button>
+        <Button onClick={handleEndRound}>
+          {t("yaku_formed_modal.button_end")}
+        </Button>
       </div>
     </Modal>
   );

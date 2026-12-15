@@ -1,7 +1,9 @@
 {
   "general": {
     "title": "YakuSoba",
-    "description": "Simple score tracker for the Hanafuda game Koi-Koi.",
+    "description": "Simple score tracker for the Hanafuda game Koi-Koi."
+  },
+  "header": {
     "hint_dark_mode": "Toggle Dark Mode"
   },
   "home": {
@@ -22,19 +24,41 @@
   },
   "game": {
     "open_dashboard": "Open Dashboard",
+    "round": "Round {{round}} of {{maxRounds}}",
+    "player_turn": "Player {{player}}'s Turn",
+    "from_hand": "Play a Card from Your Hand",
+    "from_pile": "Play a Card from the Pile"
+  },
+  "yaku_formed_modal": {
+    "title": "Player {{player}} Has Formed a New Yaku",
+    "label_yaku": "Yaku",
+    "label_points": "Points",
+    "label_total": "Total:",
+    "bonus_seven": "7 Points or More",
+    "bonus_koi_koi": "Opponent Called Koi-Koi",
+    "button_koi_koi": "Koi-Koi",
+    "button_end": "End Round"
+  },
+  "dashboard": {
     "close_dashboard": "Close Dashboard",
     "round": "Round {{round}} of {{maxRounds}}",
     "player_turn": "Player {{player}}'s Turn",
     "from_hand": "Play a Card from Your Hand",
     "from_pile": "Play a Card from the Pile",
+    "yaku_hint_info": "Click a yaku to view its cards"
+  },
+  "player_view": {
     "player": "Player {{player}}",
-    "score": "Score:",
-    "points": "Points: {{points}}",
+    "score": "Score:"
+  },
+  "yaku_display": {
     "yaku_hint": "View Info on Yaku {{yaku}}",
-    "yaku_hint_info": "Click a yaku to view its cards",
-    "yaku_hint_exact": "Capture all of the following:",
-    "yaku_hint_target": "Capture {{target}} of the following:",
-    "yaku_hint_close": "Close"
+    "points": "Points: {{points}}"
+  },
+  "yaku_hint_modal": {
+    "hint_exact": "Capture all of the following:",
+    "hint_target": "Capture {{target}} of the following:",
+    "button_close": "Close"
   },
   "month_selector": {
     "skip": "No Capture (Skip)",
@@ -45,16 +69,6 @@
   "fuda_selector": {
     "back": "Back to Month Selection",
     "confirm": "Confirm"
-  },
-  "yaku_formed": {
-    "title": "Player {{player}} Has Formed a New Yaku",
-    "label_yaku": "Yaku",
-    "label_points": "Points",
-    "label_total": "Total:",
-    "bonus_seven": "7 Points or More",
-    "bonus_koi_koi": "Opponent Called Koi-Koi",
-    "button_koi_koi": "Koi-Koi",
-    "button_end": "End Round"
   },
   "game_over": {
     "title": "Game Over",

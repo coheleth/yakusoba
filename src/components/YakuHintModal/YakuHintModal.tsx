@@ -51,8 +51,8 @@ function YakuHintModal({
       <h2>{t(name)}</h2>
       <span>
         {exact
-          ? t("game.yaku_hint_exact")
-          : t("game.yaku_hint_target", { target })}
+          ? t("yaku_hint_modal.hint_exact")
+          : t("yaku_hint_modal.hint_target", { target })}
       </span>
       <div className={styles.fudaList}>
         {fuda.map((fuda) => (
@@ -64,7 +64,7 @@ function YakuHintModal({
           />
         ))}
       </div>
-      <Button onClick={handleClose}>{t("game.yaku_hint_close")}</Button>
+      <Button onClick={handleClose}>{t("yaku_hint_modal.button_close")}</Button>
     </Modal>
   );
 }

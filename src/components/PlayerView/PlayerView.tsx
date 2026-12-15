@@ -48,11 +48,11 @@ function PlayerView({ player }: PlayerViewProps) {
       <div className={styles.playerCard}>
         <div className={styles.playerCardHead}>
           {koiKoi && <span className={styles.koiKoiIndicator}>KoiKoi</span>}
-          <h2>{t("game.player", { player: player + 1 })}</h2>
+          <h2>{t("player_view.player", { player: player + 1 })}</h2>
         </div>
         <div className={styles.playerCardBody}>
           <div className={styles.inline}>
-            <span>{t("game.score")}</span>
+            <span>{t("player_view.score")}</span>
             <span className={styles.score}>{totalScore}</span>
           </div>
 
