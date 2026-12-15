@@ -7,6 +7,7 @@ export interface RulesState {
   altScoring: boolean;
   sakeYaku: boolean;
   sakeChaff: boolean;
+  showAllYaku: boolean;
 }
 
 const initialState: RulesState = {
@@ -14,6 +15,7 @@ const initialState: RulesState = {
   altScoring: false,
   sakeYaku: true,
   sakeChaff: true,
+  showAllYaku: false,
 };
 
 export const rulesSlice = createSlice({

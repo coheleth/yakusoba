@@ -11,7 +11,8 @@
     "label_rounds": "Rounds",
     "label_sake_yaku": "Sake yaku (Hanamizake, Tsukimizake)",
     "label_sake_chaff": "Sake also counts as chaff",
-    "label_alt_scoring": "Alternative Scoring (Nintendo rules)",
+    "label_alt_scoring": "Alternative scoring (Nintendo rules)",
+    "label_show_all_yaku": "Show all possible yaku",
     "label_language": "Language",
     "option_enabled": "Enabled",
     "option_disabled": "Disabled",
@@ -84,14 +85,14 @@
     "four_brights": "4 Brights",
     "rainy_brights": "Rainy Brights",
     "three_brights": "3 Brights",
-    "sake_sakura": "Hanamizake",
-    "sake_moon": "Tsukimizake",
     "poetry_ribbons": "Poetry Ribbons",
     "blue_ribbons": "Blue Ribbons",
     "poetry_blue_ribbons": "Poetry + Blue Ribbons",
     "ribbons": "Ribbons",
     "inu_shika_chou": "Inu/Shika/Chō",
     "animals": "Animals",
-    "chaff": "Chaff"
+    "chaff": "Chaff",
+    "sake_sakura": "Hanamizake",
+    "sake_moon": "Tsukimizake"
   }
 }

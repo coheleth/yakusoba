@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 
 import type { Fuda } from "@/features/types";
+import { useAppSelector } from "@/features/hooks";
 import { getOtherPlayer } from "@/features/game-logic/utils";
 import SmallFudaFront from "@/assets/small_fuda_front.png";
 import SmallFudaBack from "@/assets/small_fuda_back.png";
@@ -20,6 +21,7 @@ interface YakuDisplayProps {
   target: number;
   exact?: boolean;
   min?: number;
+  disabled?: boolean;
 }
 
 function YakuDisplay({
@@ -32,10 +34,13 @@ function YakuDisplay({
   target,
   exact = false,
   min = 1,
+  disabled = false,
 }: YakuDisplayProps) {
   const { t } = useTranslation();
 
   const hintModalRef = useRef<HTMLDialogElement>(null);
+
+  const showAllYaku = useAppSelector((state) => state.rules.showAllYaku);
 
   const playerFuda = capturedFuda[player];
   const opponentFuda = capturedFuda[getOtherPlayer(player)];
@@ -47,7 +52,7 @@ function YakuDisplay({
   ).length;
 
   let bonus = 0;
-  let possible = true;
+  let possible = !disabled;
 
   if (bonusFuda) {
     bonus = bonusFuda.filter(
@@ -72,7 +77,7 @@ function YakuDisplay({
 
   const pointsText = `${points}${bonus > 0 ? ` +${bonus}` : ""}`;
 
-  if (possible && playerYakuFuda >= min) {
+  if (possible && (playerYakuFuda >= min || showAllYaku)) {
     return (
       <>
         <YakuHintModal

@@ -1,8 +1,10 @@
 import { useTranslation } from "react-i18next";
 
 import { useAppSelector } from "@/features/hooks";
-import YakuDisplay from "@/components/YakuDisplay/YakuDisplay";
 import { getYakuScore, yaku } from "@/features/game-logic/yaku";
+import { getOtherPlayer } from "@/features/game-logic/utils";
+
+import YakuDisplay from "@/components/YakuDisplay/YakuDisplay";
 
 import styles from "./PlayerView.module.scss";
 
@@ -16,7 +18,9 @@ function PlayerView({ player }: PlayerViewProps) {
   const score = useAppSelector((state) => state.players[player].score);
   const koiKoi = useAppSelector((state) => state.players[player].koiKoi);
   const playerFuda = useAppSelector((state) => state.players[player].fuda);
+  const sakeYaku = useAppSelector((state) => state.rules.sakeYaku);
   const sakeChaff = useAppSelector((state) => state.rules.sakeChaff);
+  const showAllYaku = useAppSelector((state) => state.rules.showAllYaku);
 
   const hasSake =
     playerFuda.some((fuda) => fuda.type?.includes("sake")) && sakeChaff;
@@ -79,7 +83,7 @@ function PlayerView({ player }: PlayerViewProps) {
         </div>
       </div>
       <div className={styles.yakuList}>
-        {capturedBrights == 4 && (
+        {(capturedBrights == 4 || showAllYaku) && (
           <YakuDisplay
             name={t("yaku.five_brights")}
             points={getYakuScore().fiveBrights}
@@ -90,7 +94,7 @@ function PlayerView({ player }: PlayerViewProps) {
             exact
           />
         )}
-        {capturedBrights == 3 && (
+        {(capturedBrights == 3 || showAllYaku) && (
           <YakuDisplay
             name={t("yaku.four_brights")}
             points={getYakuScore().fourBrights}
@@ -100,7 +104,7 @@ function PlayerView({ player }: PlayerViewProps) {
             target={4}
           />
         )}
-        {capturedFuda[player].includes(yaku.rainMan) && (
+        {(capturedFuda[player].includes(yaku.rainMan) || showAllYaku) && (
           <YakuDisplay
             name={t("yaku.rainy_brights")}
             points={getYakuScore().rainyBrights}
@@ -108,9 +112,12 @@ function PlayerView({ player }: PlayerViewProps) {
             player={player}
             capturedFuda={capturedFuda}
             target={4}
+            disabled={capturedFuda[getOtherPlayer(player)].includes(
+              yaku.rainMan,
+            )}
           />
         )}
-        {capturedBrights < 3 && (
+        {(capturedBrights < 3 || showAllYaku) && (
           <YakuDisplay
             name={t("yaku.three_brights")}
             points={getYakuScore().threeBrights}
@@ -151,28 +158,6 @@ function PlayerView({ player }: PlayerViewProps) {
           target={3}
           exact
         />
-        {capturedFuda[player].includes(yaku.sake) && (
-          <>
-            <YakuDisplay
-              name={t("yaku.sake_sakura")}
-              points={getYakuScore().sakeSakura}
-              yakuFuda={yaku.sakeSakura}
-              player={player}
-              capturedFuda={capturedFuda}
-              target={2}
-              exact
-            />
-            <YakuDisplay
-              name={t("yaku.sake_moon")}
-              points={getYakuScore().sakeMoon}
-              yakuFuda={yaku.sakeMoon}
-              player={player}
-              capturedFuda={capturedFuda}
-              target={2}
-              exact
-            />
-          </>
-        )}
         <YakuDisplay
           name={t("yaku.inu_shika_chou")}
           points={getYakuScore().inuShikaChou}
@@ -183,6 +168,29 @@ function PlayerView({ player }: PlayerViewProps) {
           target={3}
           exact
         />
+        {sakeYaku &&
+          (capturedFuda[player].includes(yaku.sake) || showAllYaku) && (
+            <>
+              <YakuDisplay
+                name={t("yaku.sake_sakura")}
+                points={getYakuScore().sakeSakura}
+                yakuFuda={yaku.sakeSakura}
+                player={player}
+                capturedFuda={capturedFuda}
+                target={2}
+                exact
+              />
+              <YakuDisplay
+                name={t("yaku.sake_moon")}
+                points={getYakuScore().sakeMoon}
+                yakuFuda={yaku.sakeMoon}
+                player={player}
+                capturedFuda={capturedFuda}
+                target={2}
+                exact
+              />
+            </>
+          )}
       </div>
     </div>
   );

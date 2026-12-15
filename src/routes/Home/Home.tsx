@@ -17,14 +17,16 @@ function Home() {
   const defaultSakeYaku = rules.sakeYaku ? "true" : "false";
   const defaultSakeChaff = rules.sakeChaff ? "true" : "false";
   const defaultAltScoring = rules.altScoring ? "true" : "false";
+  const defaultShowAllYaku = rules.showAllYaku ? "true" : "false";
 
   const [rounds, setRounds] = useState(rules.rounds);
   const [sakeYaku, setSakeYaku] = useState(rules.sakeYaku);
   const [sakeChaff, setSakeChaff] = useState(rules.sakeChaff);
   const [altScoring, setAltScoring] = useState(rules.altScoring);
+  const [showAllYaku, setShowAllYaku] = useState(rules.showAllYaku);
 
   const handleStart = () => {
-    startMatch({ rounds, sakeYaku, sakeChaff, altScoring });
+    startMatch({ rounds, sakeYaku, sakeChaff, altScoring, showAllYaku });
   };
 
   const labelOnOff = [t("home.option_enabled"), t("home.option_disabled")];
@@ -71,6 +73,15 @@ function Home() {
             defaultValue={defaultAltScoring}
             onChange={(value) => {
               setAltScoring(value == "true");
+            }}
+          />
+          <ChipSelector
+            legend={t("home.label_show_all_yaku")}
+            values={["true", "false"]}
+            labels={labelOnOff}
+            defaultValue={defaultShowAllYaku}
+            onChange={(value) => {
+              setShowAllYaku(value == "true");
             }}
           />
         </div>
